@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10050b">
+<title>Gbzyuu Hub Key</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+:root{
+ --wine:#76102f;
+ --red:#bd2054;
+ --pink:#ff6096;
+ --dark:#090509;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+ radial-gradient(ellipse at 15% 15%,#501027 0%,transparent 45%),
+ radial-gradient(ellipse at 90% 90%,#390a20 0%,transparent 45%),
+ #090509;
+ font-family:'Rajdhani',sans-serif;
+ color:white;
+ overflow:hidden;
+}
+
+/* BACKGROUND */
+.background-glow{
+ position:fixed;
+ width:350px;
+ height:350px;
+ background:#c21850;
+ filter:blur(140px);
+ border-radius:50%;
+ opacity:.18;
+ pointer-events:none;
+ animation:glowMove 9s ease-in-out infinite alternate;
+}
+
+.glow-one{top:-130px;left:-100px}
+.glow-two{bottom:-130px;right:-100px;animation-delay:2s}
+
+@keyframes glowMove{
+ from{transform:translate(0,0) scale(.8)}
+ to{transform:translate(100px,80px) scale(1.4)}
+}
+
+/* PARTICLES */
+#particles span{
+ position:fixed;
+ bottom:-10px;
+ width:3px;
+ height:3px;
+ border-radius:50%;
+ background:#ff669b;
+ box-shadow:0 0 10px #ff477e;
+ pointer-events:none;
+ animation:particle linear infinite;
+}
+
+@keyframes particle{
+ 0%{transform:translateY(0);opacity:0}
+ 20%{opacity:.8}
+ 100%{transform:translateY(-110vh);opacity:0}
+}
+
+/* LOADING SCREEN */
+#loader{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:#090509;
+ transition:opacity .7s ease,visibility .7s ease;
+}
+
+#loader.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.loader-brand{
+ font-family:'Orbitron',sans-serif;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+ color:#ff83ae;
+ text-shadow:0 0 15px #e52c69,0 0 35px #e52c6955;
+ animation:brandPulse 2s ease-in-out infinite;
+}
+
+@keyframes brandPulse{
+ 0%,100%{
+  transform:scale(1);
+  opacity:.85;
+ }
+ 50%{
+  transform:scale(1.06);
+  opacity:1;
+ }
+}
+
+.loader-subtitle{
+ margin-top:15px;
+ color:#a77c8d;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+.loading-track{
+ width:180px;
+ height:4px;
+ background:#351322;
+ border-radius:10px;
+ margin-top:25px;
+ overflow:hidden;
+}
+
+.loading-progress{
+ width:0%;
+ height:100%;
+ border-radius:10px;
+ background:linear-gradient(90deg,#8d1641,#ff6096);
+ box-shadow:0 0 15px #ff6096;
+ animation:load 1.7s ease forwards;
+}
+
+@keyframes load{
+ to{width:100%}
+}
+
+/* MAIN CARD */
+.card{
+ position:relative;
+ width:90%;
+ max-width:445px;
+ padding:55px 27px 36px;
+ border-radius:28px;
+ background:linear-gradient(145deg,rgba(48,15,32,.96),rgba(17,9,15,.97));
+ border:1px solid #85304e;
+ box-shadow:
+ 0 0 45px #b2185030,
+ 0 0 100px #b2185010;
+ backdrop-filter:blur(20px);
+ text-align:center;
+ opacity:0;
+ transform:translateY(25px) scale(.96);
+ transition:all .8s ease;
+}
+
+.card.show{
+ opacity:1;
+ transform:translateY(0) scale(1);
+}
+
+.card:before{
+ content:"";
+ position:absolute;
+ inset:-1px;
+ border-radius:28px;
+ padding:1px;
+ background:linear-gradient(130deg,#ed477c88,transparent,#9c174888);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ pointer-events:none;
+}
+
+/* SMALL TIMER */
+.top-timer{
+ position:absolute;
+ top:15px;
+ right:16px;
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:7px 10px;
+ border-radius:9px;
+ background:#170912;
+ border:1px solid #92314f;
+ color:#ff83ae;
+ font-family:'Orbitron',sans-serif;
+ font-size:10px;
+ font-weight:700;
+ box-shadow:0 0 15px #c2185022;
+}
+
+.timer-dot{
+ width:6px;
+ height:6px;
+ border-radius:50%;
+ background:#ff568c;
+ box-shadow:0 0 9px #ff568c;
+ animation:dotPulse 1.2s infinite;
+}
+
+@keyframes dotPulse{
+ 50%{opacity:.3;transform:scale(.7)}
+}
+
+/* MAIN LOGO */
+.logo{
+ width:100px;
+ height:100px;
+ margin:0 auto 22px;
+ padding:5px;
+ border-radius:27px;
+ background:linear-gradient(135deg,#ff709d,#801036,#e52c69);
+ box-shadow:
+ 0 0 20px #e52c6966,
+ 0 0 45px #e52c6933,
+ inset 0 0 15px #ffffff33;
+ animation:logoFloat 3s ease-in-out infinite;
+ position:relative;
+}
+
+.logo-inner{
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:23px;
+ background:linear-gradient(145deg,#351020,#10070d);
+ border:1px solid #ff83ad66;
+ overflow:hidden;
+ position:relative;
+}
+
+.logo-inner:before{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:100px;
+ background:linear-gradient(90deg,transparent,#ff6b9c44,transparent);
+ transform:rotate(35deg);
+ animation:logoShine 3s linear infinite;
+}
+
+.logo-inner span{
+ position:relative;
+ z-index:2;
+ font-family:'Orbitron',sans-serif;
+ font-size:59px;
+ font-weight:900;
+ font-style:normal;
+ background:linear-gradient(180deg,#ffffff 5%,#ff83ae 55%,#c21850 100%);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 12px #ed3974);
+}
+
+@keyframes logoShine{
+ from{left:-150%;top:-100%}
+ to{left:150%;top:100%}
+}
+
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-6px)}
+}
+
+/* TITLE */
+h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:1px;
+ background:linear-gradient(90deg,#fff,#ff83ad,#d52c68);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.subtitle{
+ margin-top:11px;
+ margin-bottom:27px;
+ color:#b98b9d;
+ font-size:12px;
+ letter-spacing:4px;
+ font-weight:700;
+}
+
+.line{
+ height:1px;
+ background:linear-gradient(90deg,transparent,#c42b61,transparent);
+ margin-bottom:25px;
+}
+
+/* KEY */
+.label{
+ text-align:left;
+ color:#d89bb1;
+ font-size:13px;
+ letter-spacing:2px;
+ margin-bottom:11px;
+ font-weight:700;
+}
+
+.keybox{
+ min-height:90px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ border:1px solid #8f294e;
+ border-radius:15px;
+ background:rgba(5,4,7,.75);
+ color:#ff83ae;
+ font-family:'Orbitron',sans-serif;
+ font-size:12px;
+ line-height:2;
+ overflow-wrap:anywhere;
+ box-shadow:inset 0 0 25px #c51e580d;
+ animation:keyGlow 3s ease-in-out infinite;
+}
+
+@keyframes keyGlow{
+ 0%,100%{border-color:#752642;box-shadow:0 0 12px #c51e5810}
+ 50%{border-color:#e34a7b;box-shadow:0 0 24px #c51e5830}
+}
+
+/* COPY BUTTON */
+button{
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:16px;
+ margin-top:18px;
+ font-family:'Rajdhani',sans-serif;
+ font-size:17px;
+ font-weight:700;
+ letter-spacing:2px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+.copy{
+ background:linear-gradient(100deg,#841137,#d52865,#86143d);
+ background-size:200% 200%;
+ color:white;
+ box-shadow:0 6px 25px #c21e5740;
+ animation:buttonFlow 4s ease infinite;
+}
+
+@keyframes buttonFlow{
+ 0%,100%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+}
+
+button:hover{
+ transform:translateY(-3px);
+ filter:brightness(1.2);
+ box-shadow:0 8px 30px #d62c6960;
+}
+
+button:active{transform:scale(.97)}
+
+.status{
+ min-height:22px;
+ margin-top:15px;
+ color:#f47ca3;
+ font-size:14px;
+ font-weight:600;
+}
+
+.footer{
+ margin-top:22px;
+ font-size:11px;
+ letter-spacing:2px;
+ color:#80596b;
+}
+
+@media(max-width:400px){
+ .card{padding:53px 20px 30px}
+ h1{font-size:21px}
+ .keybox{font-size:10px}
+ .logo{width:88px;height:88px}
+ .logo-inner span{font-size:52px}
+ .top-timer{font-size:9px;right:12px;top:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+<div id="particles"></div>
+
+<!-- LOADING -->
+<div id="loader">
+ <div class="loader-brand">Gbzyuu Hub</div>
+ <div class="loader-subtitle">INITIALIZING KEY SYSTEM</div>
+ <div class="loading-track">
+  <div class="loading-progress"></div>
+ </div>
+</div>
+
+<!-- MAIN -->
+<div class="card" id="mainCard">
+
+ <div class="top-timer">
+  <span class="timer-dot"></span>
+  <span id="timer">24:00:00</span>
+ </div>
+
+ <div class="logo">
+  <div class="logo-inner">
+   <span>G</span>
+  </div>
+ </div>
+
+ <h1>Gbzyuu Hub Key</h1>
+
+ <div class="subtitle">
+  PREMIUM ACCESS SYSTEM
+ </div>
+
+ <div class="line"></div>
+
+ <div class="label">YOUR ACCESS KEY</div>
+
+ <div class="keybox" id="key">Loading...</div>
+
+ <button class="copy" onclick="copyKey()">
+  ▣ &nbsp; COPY ACCESS KEY
+ </button>
+
+ <div class="status" id="status"></div>
+
+ <div class="footer">
+  GBZYUU HUB © 2026
+ </div>
+
+</div>
+
+<script>
+const PREFIX = "GbzyuuHub";
+const SUFFIX = "pa";
+const KEY_DURATION = 24 * 60 * 60 * 1000;
+const STORAGE_KEY = "gbzyuu_key_data_v1";
+
+const CHARS =
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+let keyData = null;
+
+/* GENERATE KEY: 9 + 25 + 2 = 36 */
+function generateKey(){
+
+ let middle = "";
+ const random = new Uint32Array(25);
+
+ if(window.crypto && window.crypto.getRandomValues){
+  window.crypto.getRandomValues(random);
+
+  for(let i=0;i<25;i++){
+   middle += CHARS[random[i] % CHARS.length];
+  }
+ }else{
+  for(let i=0;i<25;i++){
+   middle += CHARS[Math.floor(Math.random()*CHARS.length)];
+  }
+ }
+
+ return PREFIX + middle + SUFFIX;
+}
+
+/* VALIDATE KEY */
+function validKey(key){
+ return typeof key === "string" &&
+ key.length === 36 &&
+ key.startsWith(PREFIX) &&
+ key.endsWith(SUFFIX);
+}
+
+/* SAVE */
+function saveData(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(keyData));
+ }catch(error){
+  console.warn("Unable to save key data.");
+ }
+}
+
+/* INITIALIZE */
+function initializeKey(){
+
+ const now = Date.now();
+
+ try{
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if(saved){
+   const data = JSON.parse(saved);
+
+   if(
+    validKey(data.key) &&
+    Number.isFinite(data.start) &&
+    data.start <= now
+   ){
+    keyData = data;
+   }
+  }
+ }catch(error){
+  console.warn("Unable to read saved data.");
+ }
+
+ if(!keyData){
+  keyData = {
+   key:generateKey(),
+   start:now
+  };
+  saveData();
+ }
+
+ refreshIfExpired();
+ displayKey();
+ updateTimer();
+}
+
+/* AUTO RENEW */
+function refreshIfExpired(){
+
+ const now = Date.now();
+ const elapsed = now - keyData.start;
+
+ if(elapsed >= KEY_DURATION){
+
+  const cycles = Math.floor(elapsed / KEY_DURATION);
+
+  keyData = {
+   key:generateKey(),
+   start:keyData.start + cycles * KEY_DURATION
+  };
+
+  saveData();
+  displayKey();
+
+  document.getElementById("status").textContent =
+   "✦ Your new access key is ready!";
+ }
+}
+
+/* DISPLAY */
+function displayKey(){
+ const box = document.getElementById("key");
+ box.textContent = keyData.key;
+ box.style.animation = "none";
+ void box.offsetWidth;
+ box.style.animation = "keyGlow 3s ease-in-out infinite";
+}
+
+/* TIMER */
+function updateTimer(){
+
+ refreshIfExpired();
+
+ const now = Date.now();
+ let remaining = KEY_DURATION - (now - keyData.start);
+
+ if(remaining < 0) remaining = 0;
+
+ const hours = Math.floor(remaining / 3600000);
+ const minutes = Math.floor((remaining % 3600000) / 60000);
+ const seconds = Math.floor((remaining % 60000) / 1000);
+
+ document.getElementById("timer").textContent =
+  String(hours).padStart(2,"0") + ":" +
+  String(minutes).padStart(2,"0") + ":" +
+  String(seconds).padStart(2,"0");
+}
+
+/* COPY */
+async function copyKey(){
+
+ const status = document.getElementById("status");
+
+ try{
+  await navigator.clipboard.writeText(keyData.key);
+  status.textContent = "✓ KEY COPIED SUCCESSFULLY!";
+ }catch(error){
+
+  const input = document.createElement("textarea");
+  input.value = keyData.key;
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+
+  document.body.appendChild(input);
+  input.select();
+
+  try{
+   document.execCommand("copy");
+   status.textContent = "✓ KEY COPIED SUCCESSFULLY!";
+  }catch(e){
+   status.textContent = "PLEASE COPY THE KEY MANUALLY!";
+  }
+
+  input.remove();
+ }
+}
+
+/* PARTICLES */
+const particles = document.getElementById("particles");
+
+for(let i=0;i<40;i++){
+
+ const p = document.createElement("span");
+
+ p.style.left = Math.random()*100+"%";
+ p.style.animationDuration = (5+Math.random()*10)+"s";
+ p.style.animationDelay = (-Math.random()*12)+"s";
+
+ const size = (2+Math.random()*3)+"px";
+
+ p.style.width = size;
+ p.style.height = size;
+
+ particles.appendChild(p);
+}
+
+/* START */
+initializeKey();
+setInterval(updateTimer,1000);
+
+/* LOADING TRANSITION */
+window.addEventListener("load",()=>{
+
+ setTimeout(()=>{
+
+  document.getElementById("loader").classList.add("hide");
+  document.getElementById("mainCard").classList.add("show");
+
+ },1800);
+
+});
+</script>
+
+</body>
+</html>
